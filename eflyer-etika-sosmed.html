@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Flyer: Etika Bersosial Media</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .flyer-container {
+            width: 800px;
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4c51bf 0%, #553c9a 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .illustration-section {
+            background: linear-gradient(135deg, #6b7bc9 0%, #7c5daf 100%);
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-illustration {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .person {
+            width: 180px;
+            height: 180px;
+            background: #8b9dc3;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .person-head {
+            width: 60px;
+            height: 60px;
+            background: #dfe6f0;
+            border-radius: 50%;
+            position: absolute;
+            top: 30px;
+        }
+
+        .person-body {
+            width: 80px;
+            height: 90px;
+            background: #dfe6f0;
+            border-radius: 40px 40px 0 0;
+            position: absolute;
+            bottom: 20px;
+        }
+
+        .phone {
+            width: 50px;
+            height: 80px;
+            background: #2d3748;
+            border-radius: 8px;
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .phone-screen {
+            width: 42px;
+            height: 65px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            position: absolute;
+            top: 7px;
+            left: 4px;
+            animation: screenGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes screenGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .social-icons {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .icon {
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            margin: 5px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .icon:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .icon:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .content-section {
+            background: #f7fafc;
+            padding: 40px;
+        }
+
+        .ethics-item {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #5a67d8;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .ethics-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .ethics-item h2 {
+            color: #4c51bf;
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .number-badge {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .ethics-item p {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 15px;
+            text-align: justify;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #4c51bf 0%, #553c9a 100%);
+            padding: 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .footer p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .footer .hashtag {
+            font-size: 14px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .flyer-container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flyer-container">
+        <div class="header">
+            <h1>🌐 Etika Bersosial Media</h1>
+            <p>Bijak Bermedia Sosial untuk Indonesia yang Lebih Baik</p>
+        </div>
+
+        <div class="illustration-section">
+            <div class="phone-illustration">
+                <div class="person">
+                    <div class="person-head"></div>
+                    <div class="person-body"></div>
+                    <div class="phone">
+                        <div class="phone-screen"></div>
+                    </div>
+                </div>
+                <div class="social-icons">
+                    <div class="icon"></div>
+                    <div class="icon"></div>
+                    <div class="icon"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="ethics-item">
+                <h2>
+                    <span class="number-badge">1</span>
+                    Bersikap Sopan dan Santun
+                </h2>
+                <p>
+                    Di Indonesia, kasus ujaran kebencian dan perundungan di media sosial meningkat signifikan. 
+                    Menurut data Kementerian Komunikasi dan Informatika, ribuan konten negatif ditemukan setiap harinya. 
+                    Kasus seperti perundungan terhadap public figure hingga masyarakat biasa sering berujung pada 
+                    dampak psikologis yang serius. Gunakan bahasa yang santun, hindari kata-kata kasar, dan ingat 
+                    bahwa di balik setiap akun ada manusia dengan perasaan. Berkomentar dengan bijak adalah cerminan 
+                    karakter kita sebagai bangsa yang beradab.
+                </p>
+            </div>
+
+            <div class="ethics-item">
+                <h2>
+                    <span class="number-badge">2</span>
+                    Verifikasi Sebelum Menyebarkan
+                </h2>
+                <p>
+                    Indonesia menjadi salah satu negara dengan penyebaran hoaks tertinggi di Asia Tenggara. 
+                    Kementerian Kominfo mencatat ribuan hoaks beredar, terutama terkait isu kesehatan, politik, 
+                    dan SARA. Contoh nyata adalah hoaks seputar vaksin COVID-19 yang sempat membuat masyarakat ragu 
+                    untuk divaksinasi. Sebelum membagikan informasi, pastikan sumbernya kredibel dengan mengecek 
+                    di situs resmi seperti turnbackhoax.id atau cekfakta.com. Jangan menjadi bagian dari penyebar 
+                    informasi yang menyesatkan.
+                </p>
+            </div>
+
+            <div class="ethics-item">
+                <h2>
+                    <span class="number-badge">3</span>
+                    Hormati Privasi Orang Lain
+                </h2>
+                <p>
+                    Kasus pelanggaran privasi di media sosial semakin marak di Indonesia. Banyak kejadian di mana 
+                    foto atau video pribadi seseorang disebarkan tanpa izin, bahkan digunakan untuk tindakan 
+                    kriminal seperti pencemaran nama baik atau pemerasan. UU ITE mengatur sanksi tegas bagi 
+                    pelanggar privasi digital. Jangan sembarangan membagikan informasi pribadi, foto, atau video 
+                    orang lain tanpa persetujuan mereka. Hormati batasan privasi seperti kita ingin privasi kita 
+                    dihormati. Lindungi data pribadi Anda dan orang lain.
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Mari Bersama Ciptakan Ruang Digital yang Sehat!</strong></p>
+            <p class="hashtag">#BijakBermediaSosial #LiterasiDigital #IndonesiaDigital</p>
+        </div>
+    </div>
+</body>
+</html>
